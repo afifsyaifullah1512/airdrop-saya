@@ -1,0 +1,66 @@
+@import '/resources/css/filament/filament.css';
+
+/* Custom spacing fixes for better layout */
+
+/* Fix navigation collapsed spacing - remove excessive right margin */
+.fi-navigation-collapsed .fi-main {
+    margin-left: 4rem !important;
+    max-width: calc(100vw - 4rem) !important;
+}
+
+/* Ensure content uses full available width */
+.fi-main-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+}
+
+/* Fix table and content containers */
+.fi-page,
+.fi-ta-table,
+.fi-ta-content {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Better modal sizing */
+.fi-modal-content {
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+/* Security info display styling */
+.security-key-display {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px;
+    font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+    font-size: 11px;
+    line-height: 1.5;
+    word-break: break-all;
+    overflow-wrap: break-word;
+    max-width: 100%;
+    position: relative;
+}
+
+.dark .security-key-display {
+    background: #1e293b;
+    border-color: #475569;
+    color: #f1f5f9;
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+    .security-key-display {
+        font-size: 10px;
+        padding: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .security-key-display {
+        font-size: 9px;
+    }
+}

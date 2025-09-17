@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Layout Test</title>
+    <link rel="stylesheet" href="/css/layout-fix.css">
+</head>
+<body>
+    <h1>Testing Layout Fix CSS</h1>
+    <p>Server: <a href="http://127.0.0.1:8000/admin" target="_blank">Open Filament Admin</a></p>
+    
+    <div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;">
+        <h3>Expected Layout:</h3>
+        <pre>
+┌─ Sidebar (14rem) ─┬─ Content (closer spacing) ──────────┐
+│  Dashboard        │                                     │
+│  Wallets          │  Table content...                   │
+│  Airdrops         │  No excessive gap                   │
+│  Users            │                                     │
+└───────────────────┴─────────────────────────────────────┘
+        </pre>
+    </div>
+    
+    <p>CSS Applied:</p>
+    <ul>
+        <li>Sidebar width: 14rem (instead of default 16rem)</li>
+        <li>Main content margin-left: 14rem</li>
+        <li>Reduced padding for tighter layout</li>
+        <li>Full width utilization</li>
+    </ul>
+    
+    <div class="security-key-display" style="margin: 20px 0;">
+        <strong>Sample Private Key:</strong><br>
+        0x693a23a7b0f81c06933c290872e05b6016c37879c90ef40c337bc89f9a31dbb5
+    </div>
+</body>
+</html>

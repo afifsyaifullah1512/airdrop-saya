@@ -1,0 +1,61 @@
+/* Simple fix - tarik content ke kiri, jangan bikin scroll */
+
+/* Kurangin margin kiri yang berlebihan */
+.fi-sidebar + .fi-main {
+    margin-left: 0 !important;
+    padding-left: 1rem !important;
+}
+
+/* Tarik content lebih ke kiri */
+.fi-main {
+    margin-left: 0 !important;
+    padding-left: 1rem !important;
+}
+
+/* Kurangin padding yang berlebihan */
+.fi-main.px-4 {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+}
+
+.fi-main.md\:px-6 {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+}
+
+.fi-main.lg\:px-8 {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+}
+
+/* Pastikan content ga terlalu sempit */
+.fi-main-content {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+}
+
+/* Table tetap responsive */
+.fi-ta-content {
+    overflow-x: auto !important;
+}
+
+/* Better private key display */
+.security-key-display {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px;
+    font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    word-break: break-all;
+    overflow-wrap: break-word;
+    max-width: 100%;
+    white-space: pre-wrap;
+}
+
+.dark .security-key-display {
+    background: #1e293b;
+    border-color: #475569;
+    color: #f1f5f9;
+}
