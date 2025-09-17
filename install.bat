@@ -1,10 +1,14 @@
 @echo off
-echo ========================================
-echo     MyAirdrop Installation Script
-echo ========================================
+title Laravel Crypto Airdrop Platform - Auto Installer
+color 0A
+
+echo.
+echo ===============================================
+echo   LARAVEL CRYPTO AIRDROP PLATFORM INSTALLER
+echo ===============================================
 echo.
 
-echo [1/10] Checking PHP version...
+echo [1/8] Checking PHP version...
 php --version
 if %errorlevel% neq 0 (
     echo ERROR: PHP not found! Please install Laragon first.
@@ -14,7 +18,7 @@ if %errorlevel% neq 0 (
 echo ✅ PHP found
 
 echo.
-echo [2/10] Checking Composer...
+echo [2/8] Checking Composer...
 composer --version
 if %errorlevel% neq 0 (
     echo ERROR: Composer not found! Please install Composer.
@@ -24,7 +28,7 @@ if %errorlevel% neq 0 (
 echo ✅ Composer found
 
 echo.
-echo [3/10] Installing PHP dependencies...
+echo [3/8] Installing PHP dependencies...
 composer install --no-dev --optimize-autoloader
 if %errorlevel% neq 0 (
     echo ERROR: Failed to install PHP dependencies!
@@ -34,7 +38,7 @@ if %errorlevel% neq 0 (
 echo ✅ Dependencies installed
 
 echo.
-echo [4/10] Copying environment file...
+echo [4/8] Setting up environment...
 if not exist .env (
     copy .env.example .env
     echo ✅ Environment file created
@@ -43,23 +47,15 @@ if not exist .env (
 )
 
 echo.
-echo [5/10] Generating application key...
+echo [5/8] Generating application key...
 php artisan key:generate --force
 echo ✅ Application key generated
 
 echo.
-echo [6/10] Creating storage link...
-php artisan storage:link
-echo ✅ Storage link created
-
-echo.
-echo [7/10] Setting up database...
-echo Please ensure MySQL is running in Laragon and create database 'myairdrop'
-echo Then press any key to continue...
+echo [6/8] Running database migrations...
+echo Please ensure database is ready (MySQL running + database created)
+echo Press any key to continue...
 pause
-
-echo.
-echo [8/10] Running migrations...
 php artisan migrate --force
 if %errorlevel% neq 0 (
     echo ERROR: Migration failed! Please check database connection.
@@ -69,31 +65,33 @@ if %errorlevel% neq 0 (
 echo ✅ Database migrated
 
 echo.
-echo [9/10] Installing crypto libraries...
-composer require kornrunner/secp256k1
-composer require kornrunner/keccac  
-composer require furqansiddiqui/bip39
-composer require bitwasp/bitcoin
-composer require simplito/elliptic-php
-echo ✅ Crypto libraries installed
+echo [7/8] Creating admin user...
+echo Creating default admin account...
+call php artisan make:filament-user --name="Admin" --email="admin@airdrop.local" --password="admin123"
+echo ✅ Admin user created
 
 echo.
-echo [10/10] Clearing caches...
-php artisan config:clear
-php artisan view:clear
-php artisan cache:clear
-echo ✅ Caches cleared
+echo [8/8] Optimizing application...
+php artisan storage:link
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+echo ✅ Application optimized
 
 echo.
-echo ========================================
-echo     Installation Complete! 🚀
-echo ========================================
+echo ===============================================
+echo           INSTALLATION COMPLETED! 🚀
+echo ===============================================
 echo.
-echo Next steps:
-echo 1. Add WALLET_ENCRYPTION_KEY to your .env file
-echo 2. Create admin user: php artisan make:filament-user
-echo 3. Start server: php artisan serve
+echo 🔐 Default Admin Login:
+echo    Email    : admin@airdrop.local  
+echo    Password : admin123
 echo.
-echo Access your app at: http://127.0.0.1:8000/admin
+echo 🌐 Access URLs:
+echo    Local    : http://localhost/airdrop-saya/public
+echo    Artisan  : php artisan serve (then http://127.0.0.1:8000)
+echo    (Auto-redirects to /admin)
+echo.
+echo ⚠️  SECURITY: Change admin password after first login!
 echo.
 pause

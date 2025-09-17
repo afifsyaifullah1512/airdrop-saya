@@ -1,100 +1,99 @@
 #!/bin/bash
 
-echo "========================================"
-echo "    MyAirdrop Installation Script"
-echo "========================================"
-echo
+# Laravel Crypto Airdrop Platform - Auto Installer
+# Colors for better output
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m' # No Color
 
-echo "[1/10] Checking PHP version..."
+echo -e "${BLUE}"
+echo "==============================================="
+echo "   LARAVEL CRYPTO AIRDROP PLATFORM INSTALLER"
+echo "==============================================="
+echo -e "${NC}"
+
+# Check if PHP is installed
+echo -e "${YELLOW}[1/8] Checking PHP...${NC}"
 if ! command -v php &> /dev/null; then
-    echo "ERROR: PHP not found! Please install PHP 8.1 or higher."
+    echo -e "${RED}ERROR: PHP is not installed!${NC}"
     exit 1
 fi
-php --version
-echo "✅ PHP found"
+echo -e "${GREEN}✅ PHP found${NC}"
 
-echo
-echo "[2/10] Checking Composer..."
+# Check if Composer is installed
+echo -e "${YELLOW}[2/8] Checking Composer...${NC}"
 if ! command -v composer &> /dev/null; then
-    echo "ERROR: Composer not found! Please install Composer."
+    echo -e "${RED}ERROR: Composer is not installed!${NC}"
     exit 1
 fi
-composer --version
-echo "✅ Composer found"
+echo -e "${GREEN}✅ Composer found${NC}"
 
-echo
-echo "[3/10] Installing PHP dependencies..."
+# Install dependencies
+echo -e "${YELLOW}[3/8] Installing PHP dependencies...${NC}"
 composer install --no-dev --optimize-autoloader
 if [ $? -ne 0 ]; then
-    echo "ERROR: Failed to install PHP dependencies!"
+    echo -e "${RED}ERROR: Failed to install dependencies!${NC}"
     exit 1
 fi
-echo "✅ Dependencies installed"
+echo -e "${GREEN}✅ Dependencies installed${NC}"
 
-echo
-echo "[4/10] Copying environment file..."
+# Setup environment
+echo -e "${YELLOW}[4/8] Setting up environment...${NC}"
 if [ ! -f .env ]; then
     cp .env.example .env
-    echo "✅ Environment file created"
+    echo -e "${GREEN}✅ Environment file created${NC}"
 else
-    echo "⚠️  .env already exists, skipping..."
+    echo -e "${YELLOW}⚠️  .env already exists, skipping...${NC}"
 fi
 
-echo
-echo "[5/10] Generating application key..."
+# Generate application key
+echo -e "${YELLOW}[5/8] Generating application key...${NC}"
 php artisan key:generate --force
-echo "✅ Application key generated"
+echo -e "${GREEN}✅ Application key generated${NC}"
 
-echo
-echo "[6/10] Creating storage link..."
-php artisan storage:link
-echo "✅ Storage link created"
-
-echo
-echo "[7/10] Setting file permissions..."
-chmod -R 755 storage
-chmod -R 755 bootstrap/cache
-echo "✅ Permissions set"
-
-echo
-echo "[8/10] Setting up database..."
-echo "Please ensure MySQL is running and create database 'myairdrop'"
-read -p "Press Enter to continue when ready..."
-
-echo
-echo "[9/10] Running migrations..."
+# Run migrations
+echo -e "${YELLOW}[6/8] Running database migrations...${NC}"
+echo -e "${BLUE}Please ensure database is ready (MySQL running + database created)${NC}"
+read -p "Press Enter to continue..."
 php artisan migrate --force
 if [ $? -ne 0 ]; then
-    echo "ERROR: Migration failed! Please check database connection."
+    echo -e "${RED}ERROR: Migration failed! Please check database connection.${NC}"
     exit 1
 fi
-echo "✅ Database migrated"
+echo -e "${GREEN}✅ Database migrated${NC}"
 
-echo
-echo "[10/10] Installing crypto libraries..."
-composer require kornrunner/secp256k1
-composer require kornrunner/keccac
-composer require furqansiddiqui/bip39
-composer require bitwasp/bitcoin
-composer require simplito/elliptic-php
-echo "✅ Crypto libraries installed"
+# Create admin user
+echo -e "${YELLOW}[7/8] Creating admin user...${NC}"
+echo -e "${BLUE}Creating default admin account...${NC}"
+php artisan make:filament-user --name="Admin" --email="admin@airdrop.local" --password="admin123"
+echo -e "${GREEN}✅ Admin user created${NC}"
 
-echo
-echo "[11/11] Clearing caches..."
-php artisan config:clear
-php artisan view:clear
-php artisan cache:clear
-echo "✅ Caches cleared"
+# Optimize application
+echo -e "${YELLOW}[8/8] Optimizing application...${NC}"
+php artisan storage:link
+chmod -R 755 storage
+chmod -R 755 bootstrap/cache
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+echo -e "${GREEN}✅ Application optimized${NC}"
 
+echo -e "${BLUE}"
+echo "==============================================="
+echo "           INSTALLATION COMPLETED! 🚀"
+echo "==============================================="
+echo -e "${NC}"
 echo
-echo "========================================"
-echo "    Installation Complete! 🚀"
-echo "========================================"
+echo -e "${GREEN}🔐 Default Admin Login:${NC}"
+echo -e "   Email    : ${YELLOW}admin@airdrop.local${NC}"
+echo -e "   Password : ${YELLOW}admin123${NC}"
 echo
-echo "Next steps:"
-echo "1. Add WALLET_ENCRYPTION_KEY to your .env file"
-echo "2. Create admin user: php artisan make:filament-user"
-echo "3. Start server: php artisan serve"
+echo -e "${GREEN}🌐 Access URLs:${NC}"
+echo -e "   Local    : ${BLUE}http://localhost/airdrop-saya/public${NC}"
+echo -e "   Artisan  : ${BLUE}php artisan serve${NC} (then http://127.0.0.1:8000)"
+echo -e "   ${YELLOW}(Auto-redirects to /admin)${NC}"
 echo
-echo "Access your app at: http://127.0.0.1:8000/admin"
+echo -e "${RED}⚠️  SECURITY: Change admin password after first login!${NC}"
 echo

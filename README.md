@@ -40,6 +40,31 @@ A comprehensive crypto wallet management and airdrop tracking system built with 
 
 ## 🚀 Quick Start
 
+### One-Click Installation 🎯
+
+**Windows (Laragon):**
+```cmd
+# 1. Download repository to C:\laragon\www\airdrop-saya
+# 2. Right-click install.bat -> Run as Administrator  
+# 3. Done! Access http://localhost/airdrop-saya/public
+```
+
+**Linux/Mac:**
+```bash
+# 1. Clone repository
+# 2. chmod +x install.sh && ./install.sh
+# 3. Done! Access http://localhost/airdrop-saya/public
+```
+
+**Default Admin Login:**
+- Email: `admin@airdrop.local`
+- Password: `admin123`  
+- **⚠️ Change password after first login!**
+
+---
+
+### Manual Installation (If needed)
+
 ### Prerequisites
 - Windows 10/11
 - 4GB+ RAM
@@ -54,17 +79,14 @@ A comprehensive crypto wallet management and airdrop tracking system built with 
 ```bash
 # Open Laragon Terminal (Right-click Laragon -> Terminal)
 cd C:\laragon\www
-git clone https://github.com/yourusername/myairdrop.git
-cd myairdrop
+git clone https://github.com/afifsyaifullah1512/airdrop-saya.git
+cd airdrop-saya
 ```
 
 ### Step 3: Install Dependencies
 ```bash
-# Install PHP dependencies
-composer install
-
-# Install Node.js dependencies (if needed)
-npm install
+# Install PHP dependencies (crypto libraries included)
+composer install --no-dev --optimize-autoloader
 ```
 
 ### Step 4: Environment Setup
@@ -74,11 +96,6 @@ copy .env.example .env
 
 # Generate application key
 php artisan key:generate
-
-# Generate wallet encryption key
-php artisan tinker
-# Then run: echo 'WALLET_ENCRYPTION_KEY=base64:' . base64_encode(random_bytes(32));
-# Copy the output and add to your .env file
 ```
 
 ### Step 5: Configure Database
